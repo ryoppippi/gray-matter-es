@@ -7,8 +7,8 @@ settings:
 catalogs:
   dev:
     '@fast-check/vitest':
-      specifier: ^0.5.0
-      version: 0.5.0
+      specifier: ^0.6.0
+      version: 0.6.0
     '@vitest/coverage-v8':
       specifier: ^4.1.12
       version: 4.1.12
@@ -45,7 +45,7 @@ importers:
     devDependencies:
       '@fast-check/vitest':
         specifier: catalog:dev
-        version: 0.5.0(vitest@4.1.12)
+        version: 0.6.0(vitest@4.1.12)
       '@std/yaml':
         specifier: catalog:jsr
         version: '@jsr/std__yaml@1.0.10'
@@ -271,8 +271,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fast-check/vitest@0.5.0':
-    resolution: {integrity: sha512-Kgbj2smuq1P4OhGKuPATs5i2fAxNmGbJ/zSmTrzWhQSLUrHREbKWgv9WGbNUOXcx77q6joLVMmTygyXuwP2Bog==}
+  '@fast-check/vitest@0.6.0':
+    resolution: {integrity: sha512-X3A1Ndio77TDU/pktvFFLVVDbrBoRVcgt6bPDsVOOYVqXxBjxvI4VKy8MgSUn4PJzikvRb8LM3IAlbiqpNMfCQ==}
     peerDependencies:
       vitest: ^4.1.0 || ^5.0.0
 
@@ -1033,8 +1033,8 @@ packages:
   exsolve@1.0.8:
     resolution: {integrity: sha512-LmDxfWXwcTArk8fUEnOfSZpHOJ6zOMUJKOtFLFqJLoKJetuQG874Uc7/Kki7zFLzYybmZhp1M7+98pfMqeX8yA==}
 
-  fast-check@4.5.3:
-    resolution: {integrity: sha512-IE9csY7lnhxBnA8g/WI5eg/hygA6MGWJMSNfFRrBlXUciADEhS1EDB0SIsMSvzubzIlOBbVITSsypCsW717poA==}
+  fast-check@4.11.0:
+    resolution: {integrity: sha512-V4Uc238rhQOdQlc+Gz7JG6SGBtrWnWL8d/6RyiBeCMcNKMhF6DZ0KkAVHJSyNV5r4lA0PmIpZ6iRpTVoz4qjoA==}
     engines: {node: '>=12.17.0'}
 
   fast-glob@3.3.3:
@@ -1347,8 +1347,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  pure-rand@7.0.1:
-    resolution: {integrity: sha512-oTUZM/NAZS8p7ANR3SHh30kXB+zK2r2BPcEn/awJIbOvq82WoMN4p62AWWp3Hhw50G0xMsw1mhIBLqHw64EcNQ==}
+  pure-rand@8.4.2:
+    resolution: {integrity: sha512-vvuOGgcuPJAirlHvuQw1TrOiw7ptaIXXmIbNuiNOY6lNGJJH49PQ1Kj4nd783nPdQhQdicgOjVI2yI/9BD6/Ng==}
 
   quansync@1.0.0:
     resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
@@ -1870,9 +1870,9 @@ snapshots:
   '@esbuild/win32-x64@0.27.2':
     optional: true
 
-  '@fast-check/vitest@0.5.0(vitest@4.1.12)':
+  '@fast-check/vitest@0.6.0(vitest@4.1.12)':
     dependencies:
-      fast-check: 4.5.3
+      fast-check: 4.11.0
       vitest: 4.1.12(@types/node@24.10.9)(@vitest/coverage-v8@4.1.12)(vite@7.3.1(@types/node@24.10.9)(jiti@2.6.1)(yaml@2.8.2))
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -2504,9 +2504,9 @@ snapshots:
 
   exsolve@1.0.8: {}
 
-  fast-check@4.5.3:
+  fast-check@4.11.0:
     dependencies:
-      pure-rand: 7.0.1
+      pure-rand: 8.4.2
 
   fast-glob@3.3.3:
     dependencies:
@@ -2825,7 +2825,7 @@ snapshots:
       picocolors: 1.1.1
       sade: 1.8.1
 
-  pure-rand@7.0.1: {}
+  pure-rand@8.4.2: {}
 
   quansync@1.0.0: {}
 

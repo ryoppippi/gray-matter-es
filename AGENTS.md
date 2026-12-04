@@ -23,7 +23,7 @@ This is an ESM-only port of [gray-matter](https://github.com/jonschlinkert/gray-
 
 ## Development Environment
 
-Use `nix develop` to enter the development shell. This provides all required tools, including TypeScript 7's `tsc` (typescript-go).
+Use `nix develop` to enter the development shell. This provides all required tools including `tsgo`.
 
 ## Dependency Management (Critical)
 

@@ -28,14 +28,16 @@
         "aarch64-darwin"
       ];
 
-      imports = [ inputs.treefmt-nix.flakeModule ];
+      imports = [
+        inputs.repo-hooks.flakeModules.default
+        inputs.treefmt-nix.flakeModule
+      ];
 
       perSystem =
         {
           config,
           lib,
           pkgs,
-          system,
           ...
         }:
         let
@@ -52,11 +54,32 @@
               }
             );
           treefmt = lib.getExe config.treefmt.build.wrapper;
-          repoHooks = inputs.repo-hooks.lib.mkRepoHooks {
-            # NOTE(2026-12-04): repo-hooks' own nixpkgs, not this flake's: the hook events are registered with this pkgs' Git, which must be 2.54 or later, and the tools below stay on this flake's pins.
-            pkgs = inputs.repo-hooks.inputs.nixpkgs.legacyPackages.${system};
-            hk = inputs.repo-hooks.packages.${system}.hk;
-            schema = "${inputs.repo-hooks.inputs.hk}/pkl/Config.pkl";
+        in
+        {
+          treefmt = {
+            projectRootFile = "flake.nix";
+            programs = {
+              nixfmt.enable = true;
+            };
+            settings.formatter.oxfmt = {
+              command = "${pkgs.oxfmt}/bin/oxfmt";
+              includes = [
+                "*.md"
+                "*.yml"
+                "*.yaml"
+                "*.json"
+                "*.jsonc"
+                "*.ts"
+                "*.tsx"
+                "*.js"
+                "*.jsx"
+              ];
+              excludes = [ "CHANGELOG.md" ];
+            };
+          };
+
+          repo-hooks = {
+            check.enable = false;
             settings.hooks.pre-commit = {
               fix = true;
               stash = "git";
@@ -86,29 +109,6 @@
               };
             };
           };
-        in
-        {
-          treefmt = {
-            projectRootFile = "flake.nix";
-            programs = {
-              nixfmt.enable = true;
-            };
-            settings.formatter.oxfmt = {
-              command = "${pkgs.oxfmt}/bin/oxfmt";
-              includes = [
-                "*.md"
-                "*.yml"
-                "*.yaml"
-                "*.json"
-                "*.jsonc"
-                "*.ts"
-                "*.tsx"
-                "*.js"
-                "*.jsx"
-              ];
-              excludes = [ "CHANGELOG.md" ];
-            };
-          };
 
           devShells.default = pkgs.mkShellNoCC {
             buildInputs = with pkgs; [
@@ -128,7 +128,7 @@
               typos
               typos-lsp
 
-              repoHooks.runner
+              config.repo-hooks.runner
             ];
 
             shellHook = ''
@@ -140,7 +140,7 @@
                 pnpm install --frozen-lockfile
               fi
 
-              ${repoHooks.shellHook}
+              ${config.repo-hooks.shellHook}
             '';
           };
         };

@@ -2,7 +2,7 @@
 
 ## Language
 
-Use **US English** spelling in this project (e.g., "initialize", "serialize", "color"). This is enforced by `typos` in pre-commit hooks.
+Use **US English** spelling in this project (e.g., "initialize", "serialize", "color"). This is enforced by `typos` in the pre-commit hook.
 
 ## Project Overview
 
@@ -36,6 +36,6 @@ All dependencies MUST be managed via **pnpm catalog** in `pnpm-workspace.yaml`. 
 
 | File                                             | Description                                               |
 | ------------------------------------------------ | --------------------------------------------------------- |
-| [git.md](.claude/rules/git.md)                   | Git workflow with pre-commit hooks                        |
+| [git.md](.claude/rules/git.md)                   | Git hooks                                                 |
 | [testing.md](.claude/rules/testing.md)           | In-source testing, property-based testing with fast-check |
 | [dependencies.md](.claude/rules/dependencies.md) | Catalog structure examples, JSR dependencies              |

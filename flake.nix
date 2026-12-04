@@ -1,13 +1,18 @@
 {
   description = "ES-only gray-matter";
 
+  nixConfig = {
+    extra-substituters = [ "https://ryoppippi.cachix.org" ];
+    extra-trusted-public-keys = [
+      "ryoppippi.cachix.org-1:b2LbtWNvJeL/qb1B6TYOMK+apaCps4SCbzlPRfSQIms="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # NOTE(2026-12-04): Keep repo-hooks on its own nixpkgs. Its hk then matches the build on ryoppippi.cachix.org instead of compiling locally.
+    repo-hooks.url = "github:x-ryoppippi/repo-hooks.nix";
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,12 +29,32 @@
       ];
 
       imports = [
-        inputs.git-hooks.flakeModule
+        inputs.repo-hooks.flakeModules.default
         inputs.treefmt-nix.flakeModule
       ];
 
       perSystem =
-        { config, pkgs, ... }:
+        {
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
+        let
+          pnpmCommand =
+            name: text:
+            lib.getExe (
+              pkgs.writeShellApplication {
+                name = "gray-matter-es-hook-${name}";
+                runtimeInputs = [
+                  pkgs.nodejs_24
+                  pkgs.pnpm_10
+                ];
+                inherit text;
+              }
+            );
+          treefmt = lib.getExe config.treefmt.build.wrapper;
+        in
         {
           treefmt = {
             projectRootFile = "flake.nix";
@@ -53,36 +78,34 @@
             };
           };
 
-          pre-commit = {
+          repo-hooks = {
             check.enable = false;
-            settings.hooks = {
-              gitleaks = {
-                enable = true;
-                name = "gitleaks";
-                entry = "${pkgs.gitleaks}/bin/gitleaks protect --staged --config .gitleaks.toml";
-                language = "system";
-                pass_filenames = false;
-              };
-              typos = {
-                enable = true;
-              };
-              treefmt = {
-                enable = true;
-                package = config.treefmt.build.wrapper;
-              };
-              vitest = {
-                enable = true;
-                name = "vitest";
-                entry = "pnpm run test run";
-                language = "system";
-                pass_filenames = false;
-              };
-              knip = {
-                enable = true;
-                name = "knip";
-                entry = "pnpm run lint:knip";
-                language = "system";
-                pass_filenames = false;
+            settings.hooks.pre-commit = {
+              fix = true;
+              stash = "git";
+              steps = {
+                treefmt = {
+                  glob = "**/*";
+                  check = "${treefmt} --fail-on-change --no-cache {{files}}";
+                  fix = "${treefmt} {{files}}";
+                };
+                typos = {
+                  types = [ "text" ];
+                  depends = [ "treefmt" ];
+                  check = "${lib.getExe pkgs.typos} --force-exclude {{files}}";
+                };
+                gitleaks = {
+                  depends = [ "treefmt" ];
+                  check = "${lib.getExe pkgs.gitleaks} protect --staged --config .gitleaks.toml";
+                };
+                knip = {
+                  depends = [ "treefmt" ];
+                  check = pnpmCommand "knip" "pnpm run lint:knip";
+                };
+                vitest = {
+                  depends = [ "treefmt" ];
+                  check = pnpmCommand "vitest" "pnpm run test run";
+                };
               };
             };
           };
@@ -104,6 +127,8 @@
               # spell checking
               typos
               typos-lsp
+
+              config.repo-hooks.runner
             ];
 
             shellHook = ''
@@ -115,8 +140,7 @@
                 pnpm install --frozen-lockfile
               fi
 
-              # Install git hooks
-              ${config.pre-commit.installationScript}
+              ${config.repo-hooks.shellHook}
             '';
           };
         };

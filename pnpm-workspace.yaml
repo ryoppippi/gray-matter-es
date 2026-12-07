@@ -2,7 +2,7 @@ catalogMode: strict
 
 catalogs:
   dev:
-    "@fast-check/vitest": ^0.6.0
+    "@fast-check/vitest": ^0.6.1
     "@vitest/coverage-v8": ^4.1.12
     knip: ^5.88.1
     publint: ^0.3.25

@@ -7,8 +7,8 @@ settings:
 catalogs:
   dev:
     '@fast-check/vitest':
-      specifier: ^0.6.1
-      version: 0.6.1
+      specifier: ^0.6.2
+      version: 0.6.2
     '@vitest/coverage-v8':
       specifier: ^4.1.12
       version: 4.1.12
@@ -45,7 +45,7 @@ importers:
     devDependencies:
       '@fast-check/vitest':
         specifier: catalog:dev
-        version: 0.6.1(vitest@4.1.12)
+        version: 0.6.2(vitest@4.1.12)
       '@std/yaml':
         specifier: catalog:jsr
         version: '@jsr/std__yaml@1.0.10'
@@ -262,8 +262,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fast-check/vitest@0.6.1':
-    resolution: {integrity: sha512-lwv+s3tsXbmttfGS3LSEDH4OI2dGugJReJY+8DZyP4sJP+ysZ0UZO3bhWFhEMANqaHB0H5n6hnQBfVf2OjAi7w==}
+  '@fast-check/vitest@0.6.2':
+    resolution: {integrity: sha512-lk0e3xjMAZOJsuh9wO+wpmdgGJD+pc/JOZEs+NAWmNFazWeMooz/Vruyhtucj0fYc+rI9mF7DDu0051Ba6dXpw==}
     peerDependencies:
       vitest: ^4.1.0 || ^5.0.0
 
@@ -984,6 +984,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -1845,7 +1846,7 @@ snapshots:
   '@esbuild/win32-x64@0.27.2':
     optional: true
 
-  '@fast-check/vitest@0.6.1(vitest@4.1.12)':
+  '@fast-check/vitest@0.6.2(vitest@4.1.12)':
     dependencies:
       fast-check: 4.11.0
       vitest: 4.1.12(@types/node@24.10.9)(@vitest/coverage-v8@4.1.12)(vite@7.3.1(@types/node@24.10.9)(jiti@2.6.1)(yaml@2.8.2))

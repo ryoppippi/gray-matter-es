@@ -20,7 +20,7 @@ if (import.meta.vitest) {
 }
 ```
 
-**Important**: Do NOT destructure from `import.meta.vitest`. Test globals are available via `vitest/globals`.
+Do not destructure from `import.meta.vitest`. Test globals are available via `vitest/globals`.
 
 ## Property-Based Testing with fast-check
 

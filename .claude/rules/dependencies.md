@@ -6,48 +6,6 @@ paths:
 
 # Dependency Management Details
 
-## Catalog Structure Example
+JSR packages (like `@std/yaml`) use the `jsr:` protocol in the catalog, e.g. `"@std/yaml": jsr:@std/yaml@^1`.
 
-```yaml
-catalogs:
-  dev:
-    "@fast-check/vitest": ^0.2.0
-    tsdown: ^0.19.0
-    vitest: ^4.0.15
-  jsr:
-    "@std/yaml": jsr:@std/yaml@^1
-  release:
-    bumpp: ^10.2.3
-```
-
-## package.json Reference Example
-
-```json
-{
-  "devDependencies": {
-    "@fast-check/vitest": "catalog:dev",
-    "@std/yaml": "catalog:jsr",
-    "tsdown": "catalog:dev"
-  }
-}
-```
-
-## JSR Dependencies
-
-JSR packages (like `@std/yaml`) use the `jsr:` protocol in the catalog:
-
-```yaml
-catalogs:
-  jsr:
-    "@std/yaml": jsr:@std/yaml@^1
-```
-
-## Version Check
-
-When adding new dependencies, **always verify the latest version** using:
-
-```bash
-npm view <package-name> version
-```
-
-Do not assume or guess version numbers.
+When adding a dependency, look up its latest version with `npm view <package-name> version` instead of guessing.

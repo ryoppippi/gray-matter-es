@@ -56,7 +56,7 @@ const content = getStringProp(input, "content", "");
 const language = (input as { language?: string }).language ?? "";
 ```
 
-### 4. When `as` IS acceptable
+### 4. When `as` is acceptable
 
 - `as const satisfies` - for preserving literal types (see below)
 - Test code - when intentionally testing edge cases with invalid types

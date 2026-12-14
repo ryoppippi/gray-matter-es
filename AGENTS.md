@@ -25,12 +25,9 @@ This is an ESM-only port of [gray-matter](https://github.com/jonschlinkert/gray-
 
 Use `nix develop` to enter the development shell. This provides all required tools including `tsgo`.
 
-## Dependency Management (Critical)
+## Dependency Management
 
-All dependencies MUST be managed via **pnpm catalog** in `pnpm-workspace.yaml`. **Never** add dependencies directly with version numbers in `package.json`.
-
-1. Add the version to the appropriate catalog in `pnpm-workspace.yaml`
-2. Reference it with `catalog:<catalog-name>` in `package.json`
+Manage all dependencies through the pnpm catalogs in `pnpm-workspace.yaml`: put the version in the appropriate catalog and reference it from `package.json` as `catalog:<catalog-name>`, not as a version number.
 
 ## Additional Rules
 
@@ -38,4 +35,4 @@ All dependencies MUST be managed via **pnpm catalog** in `pnpm-workspace.yaml`. 
 | ------------------------------------------------ | --------------------------------------------------------- |
 | [git.md](.claude/rules/git.md)                   | Git hooks                                                 |
 | [testing.md](.claude/rules/testing.md)           | In-source testing, property-based testing with fast-check |
-| [dependencies.md](.claude/rules/dependencies.md) | Catalog structure examples, JSR dependencies              |
+| [dependencies.md](.claude/rules/dependencies.md) | JSR dependencies, version lookup                          |

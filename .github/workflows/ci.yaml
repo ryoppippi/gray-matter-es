@@ -94,7 +94,7 @@ jobs:
           source: coverage/coverage-summary.json
           output: coverage/badges.svg
       - name: Upload coverage artifact
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: coverage
 
